@@ -81,5 +81,3 @@ The application currently uses:
 - Ollama temperature: `0`
 - Maximum search results: `5`
 - Chat UI configuration: `.chainlit/config.toml`
-
-Do not commit API keys or other secrets to source control. Store sensitive values in environment variables or an untracked `.env` file and add `.env` to `.gitignore`.
