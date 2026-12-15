@@ -36,7 +36,7 @@ Rules:
 tools = [search_web]
 agent = create_agent(llm, tools, system_prompt=SYSTEM_PROMPT)
 
-# Step 5: Implement the Chainlit UI
+# Implement Chainlit UI
 @cl.on_chat_start
 async def start():
     cl.user_session.set("history", [])
