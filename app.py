@@ -9,14 +9,10 @@ from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
 from ddgs import DDGS
 
-"""
-YOUR CODE HERE
-"""
-
-# Step 1: Create an llm using ChatOllama
+# Create an llm using ChatOllama
 llm = ChatOllama(model="llama3.2:3b", temperature=0)
 
-# Step 2: Write a search_web tool
+# Define search_web tool
 @tool
 def search_web(query):
     """Search the web for a query and return results."""
@@ -26,7 +22,7 @@ def search_web(query):
             results.append(f"- {r['title']}: {r['href']}")
     return "\n".join(results) if results else "No results found."
 
-# Step 3: Write a system prompt
+# Defining system prompt
 SYSTEM_PROMPT="""You are a helpful assistant with access to a web search tool.
 
 Rules:
@@ -36,7 +32,7 @@ Rules:
 - Give a clear, concise final answer.
 """
 
-# Step 4: Create your agent
+# Creating agent
 tools = [search_web]
 agent = create_agent(llm, tools, system_prompt=SYSTEM_PROMPT)
 
